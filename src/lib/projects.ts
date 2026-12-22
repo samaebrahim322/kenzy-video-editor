@@ -71,6 +71,7 @@ const featuredNames = new Map([
   ["عرضشهر7", 0],
   ["julyoffer", 0],
   ["georgia", 1],
+  ["اليومالوطني", 2],
 ]);
 
 const orderedProjects: Project[] = [

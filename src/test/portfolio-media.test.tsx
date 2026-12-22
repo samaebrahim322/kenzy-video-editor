@@ -42,8 +42,8 @@ describe("local portfolio media", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shows July Offer first, Georgia second, and preserves the remaining order", () => {
-    expect(projects[0]?.title).toBe("عرض شهر 7");
+  it("shows Plana first, Georgia second, and preserves the remaining order", () => {
+    expect(projects[0]?.title).toBe("Plana");
     expect(projects[1]?.title).toBe("georgia");
 
     const remaining = projects

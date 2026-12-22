@@ -42,11 +42,25 @@ describe("local portfolio media", () => {
     vi.unstubAllGlobals();
   });
 
+  it("shows July Offer first, Georgia second, and preserves the remaining order", () => {
+    expect(projects[0]?.title).toBe("عرض شهر 7");
+    expect(projects[1]?.title).toBe("georgia");
+
+    const remaining = projects
+      .slice(2)
+      .filter((project) => project.title !== "عرض شهر 7" && project.title !== "georgia");
+    expect(remaining.map((project) => project.title)).toEqual(
+      [...remaining].sort((a, b) =>
+        a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "base" }),
+      ).map((project) => project.title),
+    );
+  });
+
   it("discovers distinct local videos and renders cards with video elements only", () => {
     const { container } = render(<Portfolio />);
     const cardVideos = container.querySelectorAll<HTMLVideoElement>("video[aria-hidden='true']");
 
-    expect(projects).toHaveLength(23);
+    expect(projects).toHaveLength(16);
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
     expect(projects.every((project) => project.videoUrl && project.title)).toBe(true);
     expect(projects.map((project) => project.title)).not.toEqual(

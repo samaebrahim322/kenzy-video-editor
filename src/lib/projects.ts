@@ -48,7 +48,7 @@ const videoExtensions: Record<string, VideoFormat> = {
   mov: "mov",
 };
 
-export const projects: Project[] = Object.entries(videoAssets)
+const discoveredProjects: Project[] = Object.entries(videoAssets)
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
   .map(([path, videoUrl]) => {
     const name = basename(path);
@@ -66,6 +66,26 @@ export const projects: Project[] = Object.entries(videoAssets)
       orientation: orientationByName.get(normalizeName(name)) ?? "unknown",
     };
   });
+
+const featuredNames = new Map([
+  ["عرضشهر7", 0],
+  ["julyoffer", 0],
+  ["georgia", 1],
+]);
+
+export const projects: Project[] = [
+  ...Array.from(featuredNames.entries())
+    .map(([name, priority]) => ({
+      priority,
+      project: discoveredProjects.find((project) => normalizeName(project.title) === name),
+    }))
+    .filter((entry): entry is { priority: number; project: Project } => entry.project !== undefined)
+    .sort((a, b) => a.priority - b.priority)
+    .map((entry) => entry.project),
+  ...discoveredProjects.filter(
+    (project) => !featuredNames.has(normalizeName(project.title)),
+  ),
+];
 
 export const contact = {
   name: "Kenzy Ibrahem Salama",

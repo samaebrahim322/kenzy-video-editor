@@ -71,10 +71,10 @@ const featuredNames = new Map([
   ["عرضشهر7", 0],
   ["julyoffer", 0],
   ["georgia", 1],
-  ["اليومالوطني", 2],
+  ["اشهرمعلوماتغلطفالتمرين", 2],
 ]);
 
-const orderedProjects: Project[] = [
+export const projects: Project[] = [
   ...Array.from(featuredNames.entries())
     .map(([name, priority]) => ({
       priority,
@@ -87,12 +87,6 @@ const orderedProjects: Project[] = [
     (project) => !featuredNames.has(normalizeName(project.title)),
   ),
 ];
-
-export const projects: Project[] = orderedProjects.map((project) =>
-  normalizeName(project.title) === "عرضشهر7" || normalizeName(project.title) === "julyoffer"
-    ? { ...project, title: "Plana" }
-    : project,
-);
 
 export const contact = {
   name: "Kenzy Ibrahem Salama",

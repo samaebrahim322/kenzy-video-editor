@@ -42,18 +42,22 @@ describe("local portfolio media", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shows July Offer first, Georgia second, أشهر معلومات غلط ف التمرين third, and preserves the remaining order", () => {
+  it("shows the featured videos first and preserves the remaining order", () => {
     expect(projects[0]?.title).toBe("عرض شهر 7");
     expect(projects[1]?.title).toBe("georgia");
     expect(projects[2]?.title).toBe("اشهر معلومات غلط ف التمرين");
+    expect(projects[3]?.title).toBe("اليوم الوطني");
+    expect(projects[4]?.title).toBe("العرض الاقوي");
 
     const remaining = projects
-      .slice(3)
+      .slice(5)
       .filter(
         (project) =>
           project.title !== "عرض شهر 7" &&
           project.title !== "georgia" &&
-          project.title !== "اشهر معلومات غلط ف التمرين",
+          project.title !== "اشهر معلومات غلط ف التمرين" &&
+          project.title !== "اليوم الوطني" &&
+          project.title !== "العرض الاقوي",
       );
     expect(remaining.map((project) => project.title)).toEqual(
       [...remaining].sort((a, b) =>
@@ -66,7 +70,7 @@ describe("local portfolio media", () => {
     const { container } = render(<Portfolio />);
     const cardVideos = container.querySelectorAll<HTMLVideoElement>("video[aria-hidden='true']");
 
-    expect(projects).toHaveLength(18);
+    expect(projects).toHaveLength(19);
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
     expect(projects.every((project) => project.videoUrl && project.title)).toBe(true);
     expect(projects.map((project) => project.title)).not.toEqual(

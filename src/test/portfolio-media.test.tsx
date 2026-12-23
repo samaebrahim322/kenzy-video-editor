@@ -47,16 +47,18 @@ describe("local portfolio media", () => {
     expect(projects[1]?.title).toBe("georgia");
     expect(projects[2]?.title).toBe("اشهر معلومات غلط ف التمرين");
     expect(projects[3]?.title).toBe("اليوم الوطني");
-    expect(projects[4]?.title).toBe("العرض الاقوي");
+    expect(projects[4]?.title).toBe("disney adventure");
+    expect(projects[5]?.title).toBe("العرض الاقوي");
 
     const remaining = projects
-      .slice(5)
+      .slice(6)
       .filter(
         (project) =>
           project.title !== "عرض شهر 7" &&
           project.title !== "georgia" &&
           project.title !== "اشهر معلومات غلط ف التمرين" &&
           project.title !== "اليوم الوطني" &&
+          project.title !== "disney adventure" &&
           project.title !== "العرض الاقوي",
       );
     expect(remaining.map((project) => project.title)).toEqual(
@@ -70,7 +72,7 @@ describe("local portfolio media", () => {
     const { container } = render(<Portfolio />);
     const cardVideos = container.querySelectorAll<HTMLVideoElement>("video[aria-hidden='true']");
 
-    expect(projects).toHaveLength(19);
+    expect(projects).toHaveLength(20);
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
     expect(projects.every((project) => project.videoUrl && project.title)).toBe(true);
     expect(projects.map((project) => project.title)).not.toEqual(

@@ -73,7 +73,8 @@ const featuredNames = new Map([
   ["georgia", 1],
   ["اشهرمعلوماتغلطفالتمرين", 2],
   ["اليومالوطني", 3],
-  ["العرضالاقوي", 4],
+  ["disneyadventure", 4],
+  ["العرضالاقوي", 5],
 ]);
 
 export const projects: Project[] = [
